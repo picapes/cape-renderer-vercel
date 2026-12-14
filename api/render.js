@@ -16,7 +16,7 @@ export async function POST(request) {
     const password = process.env.PASSWORD; // Set PASSWORD in Vercel Environment Variables
     if (!password) return new Response(`Server password not configured, check usage guide: ${OG_REPO}`, { status: 500 });
     
-    const password_in_request_header = request.headers.get("Authorization");
+    const password_in_request_header = request.headers.get("password");
     if (password_in_request_header !== password) return new Response("Unauthorized", { status: 401 });
 
     // now the actual shi
