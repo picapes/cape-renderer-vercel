@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/render.js": {
+      "includeFiles": "{public/skinview3d.bundle.js,node_modules/@sparticuz/chromium/bin/**}",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [{ "source": "/", "destination": "/api/render" }]
+}
