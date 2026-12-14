@@ -17,7 +17,7 @@ export async function POST(request) {
     if (!password) return new Response(`Server password not configured, check usage guide: ${OG_REPO}`, { status: 500 });
     
     const password_in_request_header = request.headers.get("password");
-    if (password_in_request_header !== password) return new Response("Unauthorized", { status: 401 });
+    if (password_in_request_header !== password) return new Response(`Provided password is incorrect, use the same "PASSWORD" as set in env/secrets.`, { status: 401 });
 
     // now the actual shi
     let browser;
