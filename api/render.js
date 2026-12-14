@@ -5,16 +5,22 @@ import path from "node:path";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 
+const OG_REPO = "https://github.com/picapes/cape-renderer-vercel";
 const BUNDLE = path.join(process.cwd(), "public", "skinview3d.bundle.js");
-const USAGE = "PiCapes Cape Renderer (Vercel)\nUsage: https://github.com/picapes/cape-renderer-vercel";
 
 export function GET() {
-    return new Response(USAGE, { status: 405 });
+    return new Response(`PiCapes Cape Renderer (Vercel + Puppeter Based)\nUsage: ${OG_REPO}`, { status: 405 });
 }
 
 export async function POST(request) {
-    let browser;
+    const password = process.env.PASSWORD; // Set PASSWORD in Vercel Environment Variables
+    if (!password) return new Response(`Server password not configured, check usage guide: ${OG_REPO}`, { status: 500 });
+    
+    const password_in_request_header = request.headers.get("Authorization");
+    if (password_in_request_header !== password) return new Response("Unauthorized", { status: 401 });
 
+    // now the actual shi
+    let browser;
     try {
         const form = await request.formData().catch(() => null);
         const cape = form?.get("cape");
