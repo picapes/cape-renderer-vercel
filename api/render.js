@@ -71,7 +71,7 @@ export async function POST(request) {
 
     } catch (err) {
         console.error(err);
-        return new Response("Render failed", { status: 500 });
+        return new Response(err, { status: 500 });
 
     } finally {
         await browser?.close();
